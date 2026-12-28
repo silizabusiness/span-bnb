@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="profile-assets/span-banner.png" alt="Span — Ask for the block, not for yourself. Zero address-naming RPC calls over Nym mixnet." width="100%" />
+</p>
+
 # Span
 
 **Ask for the block, not for yourself.**
@@ -7,6 +11,14 @@ Span watches BNB Chain payments by reading whole blocks over the Nym mixnet and 
 - Live app: https://silizabusiness.github.io/span-bnb/
 - Direct vs Nym measurement: https://silizabusiness.github.io/span-bnb/measure.html
 - Track: Nym, BNB Privacy Hackathon (HackQuest)
+- Demo video: https://github.com/silizabusiness/span-bnb/releases/download/v1.0.0/span-demo.mp4
+- Pitch deck: [`profile-assets/span-pitch-deck.pdf`](profile-assets/span-pitch-deck.pdf)
+
+## Screens
+
+| Live app | Demo result: 0 requests naming the address vs 3 |
+|---|---|
+| <img src="profile-assets/span-screen-1.png" alt="Span live app hero" /> | <img src="profile-assets/span-screen-2.png" alt="Span demo result over Nym" /> |
 
 ## The leak Span closes
 
