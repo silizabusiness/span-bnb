@@ -4,6 +4,10 @@
 
 # Span
 
+[![BNB Testnet](https://img.shields.io/badge/BNB_Testnet-Chain_97-d6e36a?style=flat-square)](https://silizabusiness.github.io/span-bnb/)
+[![Tests](https://img.shields.io/badge/tests-26%2F26_passing-d6e36a?style=flat-square)](#run-locally)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=flat-square)](https://silizabusiness.github.io/span-bnb/)
+
 **Ask for the block, not for yourself.**
 
 Span watches BNB Chain payments by reading whole blocks over the Nym mixnet and filtering them locally. The RPC node sees a Nym exit asking for block N, the same request any syncing client makes, and never receives the address or transaction hash the user cares about.
