@@ -1,0 +1,17 @@
+import { chromium } from "/workspace/tareas-pago/bnb-shielded-zec/media-build/node_modules/playwright-core/index.mjs";
+const base = process.argv[2] || "http://localhost:4873/span-bnb/";
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+page.on("console", (m) => { if (m.type() === "error") errors.push(m.text().slice(0, 200)); });
+page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
+await page.goto(base + "measure.html", { waitUntil: "networkidle" });
+await page.click("#measure");
+await page.waitForFunction(() => window.__spanMeasurement || document.getElementById("m-log").textContent.includes("Error"), null, { timeout: 240000 });
+const res = await page.evaluate(() => window.__spanMeasurement || document.getElementById("m-log").textContent);
+await page.screenshot({ path: "evidence/shots/measure-live.png", fullPage: true });
+const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await m.goto(base, { waitUntil: "networkidle" });
+await m.screenshot({ path: "evidence/shots/mobile-390-top.png" });
+console.log(JSON.stringify({ errors, res }, null, 2));
+await browser.close();

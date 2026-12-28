@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://validator.nymtech.net wss: https://api.ipify.org https://bsc-testnet-rpc.publicnode.com; base-uri 'none'; form-action 'none'" />
+<title>Span — Direct vs Nym measurement</title>
+<link rel="icon" href="./assets/favicon-0XDA0BFu.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="./assets/measure-CeZmPoYp.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/nym-C65tXZk5.js">
+  <link rel="stylesheet" crossorigin href="./assets/nym-D5AK5vDV.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3crect%20width='64'%20height='64'%20rx='16'%20fill='%230b0d10'/%3e%3cpath%20d='M14%2040c8-18%2028-18%2036%200'%20fill='none'%20stroke='%23f4f1ea'%20stroke-width='5'%20stroke-linecap='round'/%3e%3ccircle%20cx='32'%20cy='26'%20r='4'%20fill='%23d6ff4b'/%3e%3c/svg%3e" width="28" height="28" alt="" /><span>Span</span></a>
+  <nav class="navlinks"><a href="./">Back to demo</a><a href="https://github.com/silizabusiness/span-bnb" rel="noopener">GitHub</a></nav>
+</header>
+<main>
+<section class="hero compact">
+  <p class="eyebrow"><span class="dot"></span> Control measurement · this is the only page allowed to connect directly</p>
+  <h1>Direct <em>vs</em> Nym</h1>
+  <p class="lede">This page asks api.ipify.org which IP it sees, once directly and once through the Nym mixnet, then times three real BSC testnet flows both ways. Direct targeted calls use the burn address <code>0x…dEaD</code>, never a watched address.</p>
+  <div class="cta"><button id="measure" class="btn primary">Run measurement</button></div>
+</section>
+<section class="panel">
+  <div class="grid2">
+    <div class="ipbox big"><span>IP seen directly</span><b id="m-direct">—</b></div>
+    <div class="ipbox big"><span>IP seen through Nym</span><b id="m-mix">—</b></div>
+  </div>
+  <p class="verdict" id="m-verdict">Not run yet.</p>
+  <div class="tablewrap"><table id="m-latency"><thead><tr><th>Flow</th><th>Direct median</th><th>Nym median</th><th>Added</th><th>Samples (direct / Nym)</th></tr></thead><tbody><tr><td colspan="5" class="empty">No measurement yet.</td></tr></tbody></table></div>
+  <pre class="log" id="m-log"></pre>
+</section>
+</main>
+<footer class="foot"><span>Span · routing report control page</span><span>MIT</span></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://validator.nymtech.net wss: https://api.ipify.org https://bsc-testnet-rpc.publicnode.com; base-uri 'none'; form-action 'none'" />
+<title>Span — Direct vs Nym measurement</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="./favicon.svg" width="28" height="28" alt="" /><span>Span</span></a>
+  <nav class="navlinks"><a href="./">Back to demo</a><a href="https://github.com/silizabusiness/span-bnb" rel="noopener">GitHub</a></nav>
+</header>
+<main>
+<section class="hero compact">
+  <p class="eyebrow"><span class="dot"></span> Control measurement · this is the only page allowed to connect directly</p>
+  <h1>Direct <em>vs</em> Nym</h1>
+  <p class="lede">This page asks api.ipify.org which IP it sees, once directly and once through the Nym mixnet, then times three real BSC testnet flows both ways. Direct targeted calls use the burn address <code>0x…dEaD</code>, never a watched address.</p>
+  <div class="cta"><button id="measure" class="btn primary">Run measurement</button></div>
+</section>
+<section class="panel">
+  <div class="grid2">
+    <div class="ipbox big"><span>IP seen directly</span><b id="m-direct">—</b></div>
+    <div class="ipbox big"><span>IP seen through Nym</span><b id="m-mix">—</b></div>
+  </div>
+  <p class="verdict" id="m-verdict">Not run yet.</p>
+  <div class="tablewrap"><table id="m-latency"><thead><tr><th>Flow</th><th>Direct median</th><th>Nym median</th><th>Added</th><th>Samples (direct / Nym)</th></tr></thead><tbody><tr><td colspan="5" class="empty">No measurement yet.</td></tr></tbody></table></div>
+  <pre class="log" id="m-log"></pre>
+</section>
+</main>
+<footer class="foot"><span>Span · routing report control page</span><span>MIT</span></footer>
+<script type="module" src="./src/measure.js"></script>
+</body>
+</html>

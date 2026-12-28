@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://validator.nymtech.net wss:; base-uri 'none'; form-action 'none'" />
+<title>Span — Ask for the block, not for yourself</title>
+<meta name="description" content="Span watches BNB Chain payments by reading whole blocks over the Nym mixnet and filtering locally, so the RPC never learns which address you care about." />
+<meta property="og:title" content="Span — Ask for the block, not for yourself" />
+<meta property="og:description" content="Private payment watching on BNB Chain: whole blocks over the Nym mixnet, filtered locally." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./" aria-label="Span home">
+    <img src="./favicon.svg" width="28" height="28" alt="" />
+    <span>Span</span>
+  </a>
+  <nav class="navlinks" aria-label="Sections">
+    <a href="#demo">Live demo</a>
+    <a href="#report">Routing report</a>
+    <a href="#limits">Limits</a>
+    <a href="./measure.html">Compare direct</a>
+    <a href="https://github.com/silizabusiness/span-bnb" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow"><span class="dot"></span> BNB Chain testnet · Nym mixnet · chain 97</p>
+  <h1>Ask for the block,<br /><em>not for yourself.</em></h1>
+  <p class="lede">Hiding your IP is only half the leak. A normal wallet then asks the RPC node <code>eth_getBalance(my address)</code> or <code>eth_getTransactionReceipt(my tx)</code>, and the node learns exactly which address or payment you care about. <strong>Span reads whole blocks over the Nym mixnet and finds your payments locally.</strong> The node sees a Nym exit asking for block N, the same request every syncing client makes.</p>
+  <div class="cta">
+    <button id="run" class="btn primary">Run Span live</button>
+    <a class="btn ghost" href="./measure.html">Measure the direct baseline</a>
+  </div>
+  <dl class="hero-stats" id="hero-stats">
+    <div><dt>Span requests naming your address</dt><dd id="stat-span">0</dd></div>
+    <div><dt>Normal wallet requests naming it</dt><dd id="stat-targeted">3</dd></div>
+    <div><dt>Live broadcast via mixnet</dt><dd><a id="stat-tx" href="https://testnet.bscscan.com/tx/0xc2fb7b8152bb4c54a89517100b4f698a32f1a4101972539fce8896748233ab52" rel="noopener">block 151,023,900</a></dd></div>
+  </dl>
+</section>
+
+<section id="demo" class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="kicker">Live demo · one click</p>
+      <h2>Watch an address without naming it</h2>
+    </div>
+    <div class="status" id="status" data-state="idle"><span></span><b>Idle</b></div>
+  </div>
+
+  <div class="controls">
+    <label>Address to watch
+      <input id="address" spellcheck="false" value="0x5B99Ad394FDCFbbB69692c8743fD3f16aa46A94D" />
+    </label>
+    <label>Blocks to read
+      <select id="count">
+        <option value="6">6 blocks</option>
+        <option value="12" selected>12 blocks</option>
+        <option value="24">24 blocks</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="anchor" checked /> Include the recorded broadcast (block 151,023,900)</label>
+    <button id="run2" class="btn primary small">Run Span live</button>
+  </div>
+  <p class="hint">The demo address is the agent test wallet that broadcast a self-transfer through the mixnet. Nothing is signed in your browser and no key is requested.</p>
+
+  <ol class="steps" id="steps">
+    <li data-step="tunnel"><b>Join the Nym mixnet</b><span>Waiting</span></li>
+    <li data-step="exit"><b>Check the exit IP</b><span>Waiting</span></li>
+    <li data-step="scan"><b>Read whole blocks over Nym</b><span>Waiting</span></li>
+    <li data-step="local"><b>Filter locally</b><span>Waiting</span></li>
+    <li data-step="bypass"><b>Try a direct bypass</b><span>Waiting</span></li>
+  </ol>
+
+  <div class="split">
+    <article class="card good">
+      <header><span class="tag">Span</span><h3>What the RPC received</h3></header>
+      <div class="reqlist" id="span-reqs"><p class="empty">Run the demo to see every request Span sends.</p></div>
+      <footer id="span-foot"></footer>
+    </article>
+    <article class="card bad">
+      <header><span class="tag">Normal wallet</span><h3>What it would have asked</h3></header>
+      <div class="reqlist" id="targeted-reqs">
+        <div class="req leak"><code>eth_getBalance</code><span>names the address</span></div>
+        <div class="req leak"><code>eth_getTransactionCount</code><span>names the address</span></div>
+        <div class="req leak"><code>eth_getTransactionReceipt</code><span>names the transaction</span></div>
+      </div>
+      <footer>Shown for comparison. The live page never sends these, and its CSP would refuse a direct call anyway.</footer>
+    </article>
+  </div>
+
+  <div class="results">
+    <h3>Payments found locally</h3>
+    <div id="matches"><p class="empty">No run yet.</p></div>
+  </div>
+</section>
+
+<section id="report" class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="kicker">Routing report</p>
+      <h2>Every flow, the IP seen, the bypass check, the latency</h2>
+    </div>
+    <a class="btn ghost small" href="./evidence/live-proof.json">Recorded Node proof (JSON)</a>
+  </div>
+
+  <h3 class="sub">1 · Outbound flows</h3>
+  <div class="tablewrap"><table id="flows"><thead><tr><th>Flow</th><th>Host</th><th>Route</th><th>Why it is clearnet</th></tr></thead><tbody></tbody></table></div>
+
+  <div class="grid3">
+    <div>
+      <h3 class="sub">2 · Source IP seen by api.ipify.org</h3>
+      <div class="ipbox"><span>Through Nym</span><b id="ip-mix">—</b></div>
+      <div class="ipbox"><span>Direct</span><b id="ip-direct">Measured on the compare page</b></div>
+      <p class="hint" id="ip-note">The direct measurement runs on <a href="./measure.html">measure.html</a>, the only page allowed to connect directly.</p>
+    </div>
+    <div>
+      <h3 class="sub">3 · Bypass check</h3>
+      <div class="bypass" id="bypass"><p class="empty">Not run yet.</p></div>
+    </div>
+    <div>
+      <h3 class="sub">4 · Recorded latency, direct vs Nym</h3>
+      <div class="tablewrap"><table id="latency"><thead><tr><th>Flow</th><th>Direct</th><th>Nym</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint">Median of 3 samples per route, from the recorded Node run in evidence/live-proof.json.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Live request log</h3>
+  <div class="tablewrap"><table id="log"><thead><tr><th>Time</th><th>Method</th><th>Parameters</th><th>Kind</th><th>Route</th><th>ms</th></tr></thead><tbody><tr><td colspan="6" class="empty">No requests yet.</td></tr></tbody></table></div>
+</section>
+
+<section id="limits" class="panel limits">
+  <p class="kicker">Honest limits</p>
+  <h2>What Span hides, and what it does not</h2>
+  <div class="limitgrid">
+    <div><h3>Hidden</h3><ul>
+      <li>Your IP from the RPC node: it sees a Nym exit.</li>
+      <li>Which address or transaction you care about: requests carry only block numbers.</li>
+    </ul></div>
+    <div><h3>Still visible</h3><ul>
+      <li>The range of blocks you read, and when. Reading the same recent window as everyone else is what makes it unremarkable.</li>
+      <li>A transaction you broadcast is public on chain, including sender, recipient and amount. Span hides the network origin of the broadcast, not its contents.</li>
+      <li>Token transfers live in logs. Span currently scans native BNB transfers inside full blocks; log scanning would need whole-block receipts.</li>
+      <li>The entry gateway and this static host see your IP, as listed in the flow table.</li>
+    </ul></div>
+    <div><h3>Cost</h3><ul>
+      <li>More bytes than a targeted lookup, and mixnet latency of roughly half a second to a few seconds per request.</li>
+      <li>On BNB Chain mainnet blocks are fuller, so each block costs more bandwidth than on testnet.</li>
+    </ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Span · built for the BNB Privacy Hackathon, Nym track</span>
+  <span><a href="https://github.com/silizabusiness/span-bnb" rel="noopener">Source</a> · MIT</span>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
