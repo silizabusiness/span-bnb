@@ -4,12 +4,12 @@
 
 <p align="center">
   <a href="https://silizabusiness.github.io/span-bnb/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
-  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://github.com/silizabusiness/span-bnb/releases/download/v1.0.0/span-demo.mp4"><img src="https://img.shields.io/badge/Video-Watch_demo_MP4-e11d48?style=for-the-badge" alt="Demo video"></a>
   <a href="https://testnet.bscscan.com/tx/0xc2fb7b8152bb4c54a89517100b4f698a32f1a4101972539fce8896748233ab52"><img src="https://img.shields.io/badge/Mixnet_broadcast-a3e635?style=for-the-badge" alt="Mixnet broadcast"></a>
   <a href="https://github.com/silizabusiness/span-bnb/blob/main/evidence/live-proof.json"><img src="https://img.shields.io/badge/Nym_evidence-d6e36a?style=for-the-badge" alt="Nym evidence"></a>
 </p>
 
-**Demo video (YouTube):** `VIDEO_URL_PENDING`
+**Demo video:** [https://github.com/silizabusiness/span-bnb/releases/download/v1.0.0/span-demo.mp4](https://github.com/silizabusiness/span-bnb/releases/download/v1.0.0/span-demo.mp4)
 
 ### Verify in 30 seconds
 
