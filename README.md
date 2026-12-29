@@ -1,3 +1,27 @@
+<p align="center"><img src="media/readme-hero.jpg" alt="Span live demo: ask for the block, not for yourself, over the Nym mixnet" width="100%"></p>
+
+<p align="center"><strong>Ask for the block, not for yourself: watch BNB Chain payments over the Nym mixnet without ever naming your address to the RPC node.</strong></p>
+
+<p align="center">
+  <a href="https://silizabusiness.github.io/span-bnb/"><img src="https://img.shields.io/badge/Live_demo-0ea5e9?style=for-the-badge" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/Video-334155?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video">
+  <a href="https://testnet.bscscan.com/tx/0xc2fb7b8152bb4c54a89517100b4f698a32f1a4101972539fce8896748233ab52"><img src="https://img.shields.io/badge/Mixnet_broadcast-a3e635?style=for-the-badge" alt="Mixnet broadcast"></a>
+  <a href="https://github.com/silizabusiness/span-bnb/blob/main/evidence/live-proof.json"><img src="https://img.shields.io/badge/Nym_evidence-d6e36a?style=for-the-badge" alt="Nym evidence"></a>
+</p>
+
+**Demo video (YouTube):** `VIDEO_URL_PENDING`
+
+### Verify in 30 seconds
+
+| # | Check | Open | What you should see |
+|---|---|---|---|
+| 1 | Live app | [silizabusiness.github.io/span-bnb](https://silizabusiness.github.io/span-bnb/) | Span joins the Nym mixnet, reads full blocks and finds the watched payment locally |
+| 2 | Direct vs Nym measurement | [measure.html](https://silizabusiness.github.io/span-bnb/measure.html) | The latency comparison between direct RPC calls and calls routed through Nym |
+| 3 | Broadcast through the mixnet | [tx 0xc2fb…3ab52](https://testnet.bscscan.com/tx/0xc2fb7b8152bb4c54a89517100b4f698a32f1a4101972539fce8896748233ab52) | The transaction broadcast via Nym and included in block 151,023,900 |
+| 4 | Live proof record | [evidence/live-proof.json](https://github.com/silizabusiness/span-bnb/blob/main/evidence/live-proof.json) | 0 of 81 Span requests name the watched address or transaction, versus 3 targeted requests a normal wallet sends, plus the bypass probe |
+
+---
+
 <p align="center">
   <img src="profile-assets/span-banner.png" alt="Span — Ask for the block, not for yourself. Zero address-naming RPC calls over Nym mixnet." width="100%" />
 </p>
