@@ -162,3 +162,8 @@ pre.log { font: 12.5px/1.6 var(--mono); color: var(--muted); white-space: pre-wr
 }
 
 .brand-mark { border-radius: 7px; display: block; }
+
+/* Mobile QA: grid children may shrink below their content width so cards stay inside the viewport */
+.split > *, .grid2 > *, .grid3 > *, .limitgrid > *, .hero-stats > *, .controls > *, .steps > * { min-width: 0; }
+.card, .panel { max-width: 100%; }
+@media (max-width: 480px) { .req { flex-wrap: wrap; row-gap: 4px; } .req span { white-space: nowrap; margin-left: auto; } }
